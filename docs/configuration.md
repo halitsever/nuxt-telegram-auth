@@ -38,7 +38,7 @@ export default defineNuxtConfig({
 | `session.name`               | `'nuxt-telegram-auth'` | Cookie name.                                                                                                                                 |
 | `session.maxAge`             | `86400`                | Session length in seconds, counted from the login.                                                                                           |
 | `session.cookie`             | `{}`                   | Changes to the cookie's `HttpOnly`, `Secure`, `SameSite=Lax` defaults, e.g. `{ secure: false }` for testing over plain HTTP on your network. |
-| `scope`                      | `[]`                   | Adds `'phone'` or `'write'`. Profile data is always requested, because the user id comes with it.                                            |
+| `scope`                      | `[]`                   | Adds `'phone'` or `'write'`. Profile data is always requested, because the user id comes with it. A button's own `scope` replaces it.        |
 | `loginPath`                  | `'/login'`             | See [Page protection](/pages).                                                                                                               |
 | `redirectAfterLogin`         | `'/'`                  | See [Page protection](/pages).                                                                                                               |
 | `protectAll`                 | `false`                | See [Page protection](/pages).                                                                                                               |

@@ -106,6 +106,13 @@ describe("TelegramLoginButton", () => {
     expect(wrapper.find("button").attributes("disabled")).toBeUndefined();
   });
 
+  it("sends its scope and lang to the redirect login", async () => {
+    const assign = vi.spyOn(window.location, "assign").mockImplementation(() => {});
+    const wrapper = await mountButton({ props: { mode: "redirect", scope: ["phone"], lang: "de" } });
+    await wrapper.find("button").trigger("click");
+    expect(assign).toHaveBeenCalledWith("/auth/telegram?redirect=%2F&scope=phone&lang=de");
+  });
+
   it("renders custom slot content", async () => {
     const wrapper = await mountButton({ slots: { default: "Continue with Telegram" } });
     expect(wrapper.find("button").text()).toBe("Continue with Telegram");

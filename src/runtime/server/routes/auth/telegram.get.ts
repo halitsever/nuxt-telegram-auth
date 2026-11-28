@@ -1,4 +1,5 @@
 import { createError, defineEventHandler, getQuery, getRequestURL, sendRedirect } from "nuxt/server";
+import { normalizeLang, normalizeScope } from "../../../shared/defaults";
 import { safeRedirect } from "../../../shared/redirect";
 import { useTelegramConfig } from "../../lib/config";
 import { assertOidcConfigured, buildAuthorizationUrl, resolveRedirectUri } from "../../lib/oidc";
@@ -16,8 +17,11 @@ export default defineEventHandler(async (event) => {
     throw createError({ status: 500, message: (error as Error).message });
   }
 
-  const transaction = await startOidcTransaction(event, safeRedirect(getQuery(event).redirect, config.redirectAfterLogin));
+  const query = getQuery(event);
+  const transaction = await startOidcTransaction(event, safeRedirect(query.redirect, config.redirectAfterLogin));
   const redirectUri = resolveRedirectUri(getRequestURL(event, { xForwardedHost: true, xForwardedProto: true }), config);
   const challenge = await codeChallengeS256(transaction.verifier);
-  return sendRedirect(event, buildAuthorizationUrl(config, { state: transaction.state, nonce: transaction.nonce, challenge, redirectUri }), 302);
+  const scope = query.scope === undefined ? undefined : normalizeScope(query.scope);
+  const url = buildAuthorizationUrl(config, { state: transaction.state, nonce: transaction.nonce, challenge, redirectUri, scope, lang: normalizeLang(query.lang) });
+  return sendRedirect(event, url, 302);
 });

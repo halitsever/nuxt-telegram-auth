@@ -229,4 +229,11 @@ describe("useTelegramLogin", () => {
     expect(assign).toHaveBeenCalledWith("/auth/telegram?redirect=%2F");
     expect(document.head.querySelector(`script[src="${TELEGRAM_SDK_URL}"]`)).toBeNull();
   });
+
+  it("passes scope and lang on to the redirect login", async () => {
+    const assign = vi.spyOn(window.location, "assign").mockImplementation(() => {});
+    const login = await mountLogin({ mode: "redirect", scope: ["phone", "write"], lang: "tr" });
+    login.login();
+    expect(assign).toHaveBeenCalledWith("/auth/telegram?redirect=%2F&scope=phone%2Cwrite&lang=tr");
+  });
 });

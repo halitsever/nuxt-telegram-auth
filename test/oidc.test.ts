@@ -46,6 +46,18 @@ describe("Telegram Login with the OIDC redirect", async () => {
     expect(location.searchParams.get("redirect_uri")).toBe(`${new URL(url("/")).origin}/auth/telegram/callback`);
   });
 
+  it("uses the scope and lang the button sent", async () => {
+    const { location } = await start("/auth/telegram?redirect=/dashboard&scope=phone,write&lang=tr");
+    expect(location.searchParams.get("scope")).toBe("openid profile phone telegram:bot_access");
+    expect(location.searchParams.get("lang")).toBe("tr");
+  });
+
+  it("drops unknown scopes and a malformed lang", async () => {
+    const { location } = await start("/auth/telegram?scope=admin,phone&lang=%22%3E%3Cx");
+    expect(location.searchParams.get("scope")).toBe("openid profile phone");
+    expect(location.searchParams.has("lang")).toBe(false);
+  });
+
   it("keeps the transaction cookie SameSite=Lax when the session cookie is Strict", async () => {
     const { res } = await start();
     // Telegram's redirect back is a cross-site navigation, which never carries a Strict cookie.
