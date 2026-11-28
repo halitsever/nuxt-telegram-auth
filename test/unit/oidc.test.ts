@@ -7,9 +7,7 @@ const input = { state: "state", nonce: "nonce", challenge: "challenge", redirect
 
 describe("resolveRedirectUri", () => {
   it("prefers the configured redirect URL", () => {
-    expect(resolveRedirectUri(new URL("https://public.example/auth/telegram"), { ...config, redirectUrl: "https://configured.example/auth/telegram/callback" })).toBe(
-      "https://configured.example/auth/telegram/callback",
-    );
+    expect(resolveRedirectUri(new URL("https://public.example/auth/telegram"), { ...config, redirectUrl: "https://configured.example/auth/telegram/callback" })).toBe("https://configured.example/auth/telegram/callback");
   });
 
   it("builds the redirect URI from the request origin", () => {
@@ -20,6 +18,16 @@ describe("resolveRedirectUri", () => {
 describe("buildAuthorizationUrl", () => {
   it("asks for openid and profile and sends write as telegram:bot_access", () => {
     expect(new URL(buildAuthorizationUrl({ ...config, scope: ["profile", "phone", "write"] }, input)).searchParams.get("scope")).toBe("openid profile phone telegram:bot_access");
+  });
+
+  it("lets the login's own scope replace the module scope and sends lang", () => {
+    const params = new URL(buildAuthorizationUrl({ ...config, scope: ["profile", "write"] }, { ...input, scope: ["profile", "phone"], lang: "tr" })).searchParams;
+    expect(params.get("scope")).toBe("openid profile phone");
+    expect(params.get("lang")).toBe("tr");
+  });
+
+  it("leaves lang out when none is given", () => {
+    expect(new URL(buildAuthorizationUrl(config, input)).searchParams.has("lang")).toBe(false);
   });
 });
 

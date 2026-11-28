@@ -83,7 +83,10 @@ export function useTelegramLogin(options: UseTelegramLoginOptions = {}): UseTele
     if (mode === "redirect") {
       pending.value = true;
       const target = resolvePostLoginTarget(route, { mode, redirectTo: options.redirectTo }, pages) ?? route.fullPath;
-      window.location.assign(`/auth/telegram?redirect=${encodeURIComponent(target)}`);
+      const query = new URLSearchParams({ redirect: target });
+      if (options.scope) query.set("scope", options.scope.join(","));
+      if (options.lang) query.set("lang", options.lang);
+      window.location.assign(`/auth/telegram?${query}`);
       return;
     }
 

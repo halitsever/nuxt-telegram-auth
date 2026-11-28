@@ -14,7 +14,7 @@ const props = withDefaults(
     mode?: "callback" | "redirect";
     redirectUrl?: string;
     redirectTo?: string;
-    requestAccess?: "write" | "read";
+    requestAccess?: "write";
     size?: "large" | "medium" | "small";
     userpic?: boolean;
     radius?: string;

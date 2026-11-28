@@ -14,18 +14,22 @@ export function resolveRedirectUri(requestUrl: URL, config: TelegramAuthConfig):
   return config.redirectUrl || `${requestUrl.origin}/auth/telegram/callback`;
 }
 
-export function buildAuthorizationUrl(config: TelegramAuthConfig, input: { state: string; nonce: string; challenge: string; redirectUri: string }): string {
+/** `scope` and `lang` come from the button that started the login; without them the module's scope applies. */
+export function buildAuthorizationUrl(config: TelegramAuthConfig, input: { state: string; nonce: string; challenge: string; redirectUri: string; scope?: string[]; lang?: string }): string {
   const url = new URL(config.oidc.authorizationEndpoint);
-  url.search = new URLSearchParams({
+  const params = new URLSearchParams({
     response_type: "code",
     client_id: config.clientId,
     redirect_uri: input.redirectUri,
-    scope: ["openid", ...config.scope.map((scope) => OIDC_SCOPE_NAMES[scope] ?? scope)].join(" "),
+    scope: ["openid", ...(input.scope ?? config.scope).map((scope) => OIDC_SCOPE_NAMES[scope] ?? scope)].join(" "),
     state: input.state,
     nonce: input.nonce,
     code_challenge: input.challenge,
     code_challenge_method: "S256",
-  }).toString();
+  });
+  // telegram-login.js sends the same `lang` parameter to this endpoint for the popup.
+  if (input.lang) params.set("lang", input.lang);
+  url.search = params.toString();
   return url.toString();
 }
 

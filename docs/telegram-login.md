@@ -41,7 +41,7 @@ The button uses Telegram's own styling. It stays disabled until Telegram's scrip
 | `@success` | `TelegramUser`           | The session exists and `useTelegramSession()` holds it. |
 | `@error`   | `TelegramLoginErrorCode` | The login failed. See [Errors](#errors).                |
 
-The default label is "Log in with Telegram"; put your own text in the slot.
+`scope` and `lang` apply in both modes. Without `scope`, the button asks for the module's [`scope`](/configuration). The default label is "Log in with Telegram"; put your own text in the slot.
 
 ## `useTelegramLogin()`
 
@@ -74,6 +74,8 @@ Link to `/auth/telegram`, or use `mode="redirect"`:
 ```vue
 <a href="/auth/telegram?redirect=/dashboard">Log in with Telegram</a>
 ```
+
+The link also takes `scope` (for example `scope=phone,write`) and `lang` (for example `lang=tr`). Without `scope`, the module's `scope` setting applies. `mode="redirect"` adds both from the button's props.
 
 The module sends the browser to Telegram with PKCE, `state` and `nonce`. On the way back it exchanges the code for an `id_token`, checks it, creates the session and redirects to `redirect`, which must be a path on your site. The redirect login needs `NUXT_TELEGRAM_AUTH_CLIENT_SECRET`.
 

@@ -9,7 +9,7 @@ Every login method ends in the same session. It lives in a sealed, HttpOnly cook
 ```ts
 interface TelegramSession {
   user: TelegramUser;
-  provider: "oidc" | "sdk" | "legacy" | "miniapp";
+  provider: "oidc" | "sdk" | "legacy";
   loggedInAt: number; // unix seconds
   sub?: string; // OpenID subject: opaque and different for every bot
   data?: Record<string, unknown>; // what your login hooks stored

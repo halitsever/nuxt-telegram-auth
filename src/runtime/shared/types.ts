@@ -11,7 +11,7 @@ export interface TelegramUser {
   is_premium?: boolean;
 }
 
-export type TelegramProvider = "oidc" | "sdk" | "legacy" | "miniapp";
+export type TelegramProvider = "oidc" | "sdk" | "legacy";
 
 /** What the legacy widget passes to its callback: Telegram's signed login data. */
 export interface TelegramWidgetUser {
@@ -40,14 +40,4 @@ export type TelegramSessionResponse = ({ loggedIn: true } & TelegramSession) | {
 /** The looks telegram-login.js knows, matched against the button's `data-style`. */
 export type TelegramButtonStyle = "square" | "outlined" | "icon" | "shine";
 
-export type TelegramLoginErrorCode =
-  | "popup_closed"
-  | "popup_blocked"
-  | "sdk_load_failed"
-  | "verification_failed"
-  | "unsupported_algorithm"
-  | "not_configured"
-  | "expired"
-  | "denied"
-  | "invalid_state"
-  | "provider_error";
+export type TelegramLoginErrorCode = "popup_closed" | "popup_blocked" | "sdk_load_failed" | "verification_failed" | "unsupported_algorithm" | "not_configured" | "expired" | "denied" | "invalid_state" | "provider_error";

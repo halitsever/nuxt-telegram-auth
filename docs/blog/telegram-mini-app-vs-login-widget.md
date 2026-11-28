@@ -61,7 +61,7 @@ The module is built for the website case:
 
 All three end in the same sealed session cookie. Inside Telegram's own in-app browser, a Telegram Login is confirmed in the app instead of a popup, but that is still a website login, not a Mini App launch.
 
-**Mini App `initData` is not handled.** The `TelegramProvider` type in the source lists `"miniapp"`, but no route in version 2.0 reads or verifies `initData`, and there is no server utility that writes a session from your own check. If you build a Mini App with Nuxt today, validate `initData` in your own server route as described above.
+**Mini App `initData` is not handled.** No route in version 2.0 reads or verifies `initData`, a session's `provider` is only ever `"oidc"`, `"sdk"` or `"legacy"`, and there is no server utility that writes a session from your own check. If you build a Mini App with Nuxt today, validate `initData` in your own server route as described above.
 
 ## Which one to use
 
