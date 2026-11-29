@@ -110,7 +110,7 @@ A JWT is a signed token. A JWKS is the list of public keys used to check that si
 
 ### Where is Telegram's JWKS?
 
-At https://oauth.telegram.org/.well-known/jwks.json, listed as jwks_uri in Telegram's openid-configuration document.
+At `https://oauth.telegram.org/.well-known/jwks.json`, listed as `jwks_uri` in Telegram's openid-configuration document.
 
 ## Related posts
 
