@@ -33,5 +33,5 @@ Use the pnpm version pinned in `packageManager` (`corepack enable`) and Node 24 
 - Commit messages are a conventional-commit subject line in English, with no body and no trailer. The changelog is generated from them.
 - Work on a branch and open a PR against `main`. The owner merges.
 - New text carries no emoji. Code comments stay short, one line where possible, and explain why.
-- The README follows the owner's template. Every image served from `halitsever-api.vercel.app` stays byte-for-byte. Only the `title=` value of `api/repo-title` and the link around `api/issue` may be corrected.
+- The README follows the owner's template. Every image served from `halitsever-api.vercel.app` stays byte-for-byte. Only the link around `api/issue` may be corrected. `assets/readme-banner.webp` replaces the template's icon and `api/repo-title` image, so don't add them back.
 - The owner bumps versions and runs the release workflow that publishes to npm.

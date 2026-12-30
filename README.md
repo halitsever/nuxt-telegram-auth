@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://i.ibb.co/MMcBdPN/nuxt-telegram-auth.png" height="80" width="80" alt="nuxt-telegram-auth logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Nuxt%20Telegram%20Auth">
+<img src="assets/readme-banner.webp" width="100%" alt="Nuxt Telegram Auth: Telegram login for Nuxt"/>
 
 <p align="center">
 Telegram login for Nuxt. A Nuxt auth module with Telegram's login widget, a popup button and the OAuth (OpenID Connect) redirect, with the session checked and sealed on the server.
